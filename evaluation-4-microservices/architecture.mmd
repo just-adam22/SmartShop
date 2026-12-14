@@ -1,0 +1,7 @@
+flowchart LR
+  C([Client / Postman / navigateur]) -->|HTTP :8080| G[gateway-service<br/>Spring Cloud Gateway]
+  G -->|/api/produits/**| P[product-service :8081]
+  G -->|/api/commandes/**| O[order-service :8082]
+  O -->|HTTP REST<br/>POST /api/produits/id/reserver| P
+  P --- DB1[(unishop_catalogue<br/>user catalogue_user)]
+  O --- DB2[(unishop_commandes<br/>user commandes_user)]
